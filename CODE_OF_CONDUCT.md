@@ -17,7 +17,7 @@ sustainable, inclusive, and productive.
 
 ## Expected behavior
 
-- Critique claims, contracts, proofs, benchmarks, and code—not people.
+- Critique claims, contracts, proofs, benchmarks, and code - not people.
 - State uncertainty and assumptions explicitly.
 - Provide reproducible evidence when challenging correctness or performance.
 - Welcome corrections without humiliating the person who made the error.

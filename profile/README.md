@@ -2,155 +2,85 @@
 
 # lvlath
 
-### **Prometheus’ Gift — the Stolen Fire of the Gods, No Longer Concealed.**
+### **Prometheus’ Gift - the Stolen Fire of the Gods, No Longer Concealed.**
 
-**Algorithm engineering for mathematics that must remain explainable, reproducible, and falsifiable.**
+**Mathematical ideas. Inspectable algorithms. Reproducible computation.**
+
+[Go library](https://github.com/lvlath/go) · [API reference](https://pkg.go.dev/github.com/lvlath/go) · [Documentation](https://github.com/lvlath/go/tree/main/docs) · [Applied examples](https://github.com/lvlath/go/blob/main/examples/README.md)
 
 </div>
 
 ---
 
-Mathematics becomes dangerous software when its assumptions disappear.
+## What we build
 
-A shortest path is not merely a number. It depends on topology, admissible
-weights, tie-breaking, unreachable-state semantics, and the evidence returned
-to the caller.
+lvlath is an independent algorithm-engineering project at the intersection of mathematics, computer science and software engineering. Its purpose is to make rigorous computational methods usable as composable software - without concealing the assumptions that give a result its meaning.
 
-A maximum flow without its residual network is an answer without a witness.
+A shortest path is more than its distance: it depends on topology, costs and an admissible path. A forecast score is more than its average: it depends on the target, availability and comparison cohort. A simulated distribution is more than a set of random numbers: it depends on the model, random streams and reduction policy.
 
-A fast algorithm without a reproducible benchmark is a story.
+**The mathematics belongs in the contract, not in hidden implementation details.**
 
-A green test suite without oracles and invariants is confidence without proof.
-
-**lvlath exists to keep the mathematics visible.**
-
-We build algorithm libraries in which domain restrictions, deterministic policy,
-numeric semantics, complexity, errors, witnesses, and reproducibility are parts
-of the public contract—not details buried inside an implementation.
-
-> **Same input. Same policy. Same observable result. No hidden mathematics.**
+> Same admitted input. Same policy. Same observable result within the documented reproducibility contract.
 
 ## The first forge: Go
 
-[`lvlath/go`](https://github.com/lvlath/go) is the first maintained
-implementation: a pure-Go library for graph structure, traversal, routing,
-flow, optimization, dense graph algebra, deterministic fixtures, and temporal
-alignment.
+[![Go Reference](https://pkg.go.dev/badge/github.com/lvlath/go.svg)](https://pkg.go.dev/github.com/lvlath/go)
+[![CI](https://github.com/lvlath/go/actions/workflows/go.yml/badge.svg?branch=main)](https://github.com/lvlath/go/actions/workflows/go.yml)
+[![License: AGPL-3.0-only](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](https://github.com/lvlath/go/blob/main/LICENSE)
 
-| Domain | Packages | Published evidence |
-|:--|:--|:--|
-| Graph substrate | [`core`](https://github.com/lvlath/go/tree/main/core), [`builder`](https://github.com/lvlath/go/tree/main/builder) | deterministic topology, explicit capabilities, reproducible fixtures |
-| Traversal and structure | [`bfs`](https://github.com/lvlath/go/tree/main/bfs), [`dfs`](https://github.com/lvlath/go/tree/main/dfs) | traversal order, paths, components, finish order, cycle witnesses |
-| Weighted routing | [`dijkstra`](https://github.com/lvlath/go/tree/main/dijkstra), [`gridgraph`](https://github.com/lvlath/go/tree/main/gridgraph) | distances, path witnesses, explicit unreachable states, generated worlds |
-| Connectivity and capacity | [`mst`](https://github.com/lvlath/go/tree/main/mst), [`flow`](https://github.com/lvlath/go/tree/main/flow) | spanning structures, cuts, residual networks, optimization artifacts |
-| Dense mathematics | [`matrix`](https://github.com/lvlath/go/tree/main/matrix) | adjacency and incidence artifacts, metric closure, statistics, factorization |
-| Combinatorial routing | [`tsp`](https://github.com/lvlath/go/tree/main/tsp) | exact and heuristic tours, deterministic tie-breaking, bounded search |
-| Temporal alignment | [`dtw`](https://github.com/lvlath/go/tree/main/dtw) | alignment cost, optional path recovery, window and memory policies |
+[lvlath/go](https://github.com/lvlath/go) is the first maintained implementation: one pure-Go module, no external runtime dependencies, **55 algorithm packages in nine domain directories**. It brings together discrete optimization, numerical methods, temporal analysis and statistical modeling without requiring a general-purpose framework.
 
-The repository is not a catalogue of textbook snippets.
+| Domain | Packages | What it solves |
+| --- | --- | --- |
+| [Graph (10)](https://github.com/lvlath/go/blob/main/graph/README.md) | `core`, `builder`, `gridgraph`, `bfs`, `dfs`, `dijkstra`, `mst`, `flow`, `match`, `tsp` | Reachability, routing, network design, capacity, matching and tours. |
+| [Numeric (2)](https://github.com/lvlath/go/blob/main/numeric/README.md) | `matrix`, `stats` | Dense algebra, graph representations, factorization, solves, SVD and stable statistics. |
+| [Time series (9)](https://github.com/lvlath/go/blob/main/timeseries/README.md) | `series`, `acf`, `pacf`, `paa`, `sax`, `dtw`, `tfsax`, `pivots`, `cusum` | Temporal grids, dependence, compression, pattern retrieval, alignment and confirmed events. |
+| [Machine learning (4)](https://github.com/lvlath/go/blob/main/ml/README.md) | `ols`, `ridge`, `pca`, `lstm` | Fitted linear models, regularization, projection and recurrent inference. |
+| [Stochastic (5)](https://github.com/lvlath/go/blob/main/stochastic/README.md) | `rng`, `bootstrap`, `montecarlo`, `gbm`, `jumpdiffusion` | Reproducible sampling, dependent-data resampling, path simulation and scenario distributions. |
+| [Econometrics (3)](https://github.com/lvlath/go/blob/main/econometrics/README.md) | `hmm`, `arima`, `gjrgarch` | Hidden regimes, conditional forecasting and asymmetric return variance. |
+| [Indicators (10)](https://github.com/lvlath/go/blob/main/indicators/README.md) | `ema`, `rsi`, `macd`, `atr`, `bbands`, `keltner`, `donchian`, `mfi`, `obv`, `ad` | Causal smoothing, momentum, volatility, ranges and candle-volume features. |
+| [Market (7)](https://github.com/lvlath/go/blob/main/market/README.md) | `vwap`, `cvd`, `volumeprofile`, `sessionlevels`, `candleshape`, `fvg`, `doubleturn` | Execution measurements, anchored levels, finalized-bar geometry and structural confirmation. |
+| [Evaluation (5)](https://github.com/lvlath/go/blob/main/evaluation/README.md) | `drawdown`, `sharpe`, `sortino`, `profitfactor`, `pairedloss` | Sampled equity risk, risk-adjusted returns, realized cycles and matched forecast quality. |
 
-Each package is expected to state:
+The family directories organize responsibility, not compulsory import layers. Import only the packages a problem needs, using the paths at the selected module version. See the [complete package index](https://github.com/lvlath/go/blob/main/docs/README.md) and [package layout](https://github.com/lvlath/go/blob/main/docs/PACKAGE_LAYOUT.md).
 
-- what problem it solves;
-- what input domain it accepts;
-- what input it rejects;
-- what behavior it guarantees;
-- what evidence it returns;
-- how the result can be reproduced;
-- how much time and memory it requires.
+## From mathematical kernels to applied systems
+
+lvlath is intended for applications that need more than a textbook implementation. Its examples connect several algorithms with explicit data boundaries and independent checks. The following are runnable, engineered demonstrations, not claims about deployed applications or observed commercial outcomes.
+
+| Applied problem | Example | Evidence |
+| --- | --- | --- |
+| Infrastructure routing and capacity | [Infrastructure resilience](https://github.com/lvlath/go/blob/main/examples/infrastructure_resilience.go) | Hop and weighted routes, dense topology representation, max-flow/min-cut. |
+| Network design and inspection | [Steiner networks](https://github.com/lvlath/go/blob/main/examples/mst_steiner_networks.go) | Required-terminal network, original-edge witnesses, installed cost versus travel distance. |
+| Signal and pattern retrieval | [Telemetry pattern retrieval](https://github.com/lvlath/go/blob/main/examples/telemetry_pattern_retrieval.go) | Fractional representation, exact alignment and research ranking audit. |
+| Model fitting and hidden states | [Calibration and regimes](https://github.com/lvlath/go/blob/main/examples/calibration_and_regimes.go) | Scaling, regularized models, projection and independent regime inference. |
+| Stochastic scenario generation | [Stress ensemble](https://github.com/lvlath/go/blob/main/examples/stochastic_stress_ensemble.go) | Logical RNG identities, GBM/Merton paths and ordered sampling results. |
+| Causal market structure | [Structure surveillance](https://github.com/lvlath/go/blob/main/examples/market_structure_surveillance.go) | Confirmed extrema, gap geometry, neckline events and volatility context. |
+| Model quality and realized risk | [Forecast quality](https://github.com/lvlath/go/blob/main/examples/forecast_quality_monitor.go) · [Portfolio risk](https://github.com/lvlath/go/blob/main/examples/portfolio_risk_audit.go) | Matched matured errors, coverage, monitored loss and separately measured realized outcomes. |
+
+[All runnable workflows](https://github.com/lvlath/go/blob/main/examples/README.md) · [How packages compose](https://github.com/lvlath/go/blob/main/docs/PACKAGE_COMPOSITION.md)
 
 ## The laws of the forge
 
-### 1. Determinism is observable
+1. **Executable assumptions.** Define the admitted domain, dimensionality, information set, units and numerical policy. Validation is part of the algorithm contract.
+2. **Observable determinism.** Specify ordering, tie-breaking and random-stream identity where observable; state the actual scope of reproducibility.
+3. **Inspectable results.** Publish the witnesses, masks, states or diagnostics that the problem requires. Distinguish an optimum, approximation, heuristic and interrupted result.
+4. **Numerical and causal integrity.** Preserve representability, rounding, readiness, provenance, confirmation time and actual availability. Missing, undefined and valid zero are distinct states.
+5. **Errors and ownership are API behavior.** Keep error identity, cancellation, result ownership, resource limits and continuation semantics explicit. Do not silently substitute a different mathematical contract.
+6. **Correctness is evidenced; performance is measured.** Independent oracles, invariants, adversarial cases, deterministic fixtures and workload-specific benchmarks support claims. A green test suite is not a universal proof.
+7. **One coherent specification.** Source, package GoDoc, guides, tests, benchmarks and examples must describe the same behavior at the same revision.
 
-Ordering and tie-breaking are API behavior whenever callers can observe them.
+The [Universal Engineering Standard](https://github.com/lvlath/go/blob/main/docs/lvlath_UES.md) and [contribution guide](https://github.com/lvlath/go/blob/main/CONTRIBUTING.md) set the expectations. Verification is performed against the selected implementation and its declared scope.
 
-Map iteration, incidental heap order, goroutine scheduling, and unstable
-equal-cost choices must not leak into published results.
+## Scope and direction
 
-### 2. Assumptions are executable
-
-Directedness, weighting, loops, multiplicity, metricity, finiteness,
-non-negativity, window restrictions, and memory modes are validated contracts,
-not prose hidden in a tutorial.
-
-### 3. Results carry witnesses
-
-Paths, predecessor maps, cycle witnesses, residual graphs, cuts, trees, tours,
-alignments, and matrices make an answer inspectable.
-
-A scalar result alone is insufficient when the caller needs to verify how it
-was obtained.
-
-### 4. Errors form a protocol
-
-Callers should be able to distinguish:
-
-- invalid input;
-- unknown entities;
-- known unreachable states;
-- disabled result tracking;
-- cancellation;
-- exhausted resource limits;
-- unavailable witnesses.
-
-Error identity is part of the API. Error prose is diagnostic.
-
-### 5. Correctness is evidenced, never proclaimed
-
-Unit tests are only one layer.
-
-Serious algorithm engineering also uses:
-
-- independent witness validators;
-- mathematical invariants;
-- differential oracles;
-- metamorphic properties;
-- fuzzing;
-- deterministic regression fixtures;
-- adversarial and degenerate inputs.
-
-### 6. Performance is measured under a contract
-
-Benchmarks identify the workload, exclude setup, validate their fixtures,
-report allocations where useful, pin the toolchain and environment, and
-preserve historical comparability.
-
-“Fast” is not a permanent property of a function. It is the result of a
-specified experiment.
-
-### 7. Documentation and code describe the same object
-
-Package documentation, tutorials, examples, tests, benchmarks, and
-implementation must not invent different semantics.
-
-A documented guarantee without a test is fragile.
-
-A tested guarantee without documentation is hidden.
-
-## Direction
-
-[`lvlath/go`](https://github.com/lvlath/go) is the first and currently
-the only maintained implementation.
-
-Future implementations will be published only when they can meet the same
-standards of mathematical clarity, deterministic behavior, correctness
-evidence, documentation, and release discipline.
+The library supplies mathematical kernels and inspectable evidence, not an end-to-end trading, forecasting or deployment platform. LSTM is a frozen forward-inference implementation, not a training framework. TFSAX is a research audit, not an admitted trend encoder. A detected event is not a trading instruction, and forecast improvement is not proof of profitability. New algorithms and future language implementations should meet the same standards before being presented as maintained capabilities.
 
 ## Enter the project
 
-- **Use and study the Go library:** [`lvlath/go`](https://github.com/lvlath/go)
-- **Read the engineering contracts:** [`lvlath/go/docs`](https://github.com/lvlath/go/tree/main/docs)
-- **Report a reproducible defect:** [`lvlath/go/issues`](https://github.com/lvlath/go/issues)
-- **Propose an API or algorithm:** [open an API proposal](https://github.com/lvlath/go/issues/new/choose)
-- **Report a vulnerability privately:** [security policy](https://github.com/lvlath/go/security/policy)
-- **Contribute:** [contribution guide](https://github.com/lvlath/go/blob/main/CONTRIBUTING.md)
+[Read the tutorial](https://github.com/lvlath/go/blob/main/docs/TUTORIAL.md) · [Diagnose a result](https://github.com/lvlath/go/blob/main/docs/FAQ_%26_TIPS.md) · [Engineering instructions](https://github.com/lvlath/go/blob/main/AGENTS.md) · [Issues and proposals](https://github.com/lvlath/go/issues) · [Community standards](https://github.com/lvlath/.github/blob/main/CODE_OF_CONDUCT.md)
 
-## License
-
-The maintained Go implementation is distributed under
-[`AGPL-3.0-only`](https://github.com/lvlath/go/blob/main/LICENSE).
-Individual repositories and third-party files retain the notices committed with them.
+Founded and maintained by [Kyrylo Malovychko](https://github.com/katalvlaran). The maintained Go library is distributed under [AGPL-3.0-only](https://github.com/lvlath/go/blob/main/LICENSE); individual repositories and third-party notices retain their own applicable terms.
 
 ---
 
